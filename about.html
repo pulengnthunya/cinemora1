@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About and Help - Cinemora</title>
+
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+
+        
+         <a class="navbar-brand" href="index.html">
+    <img src="cinemora.jpg"
+         alt="Cinemora Logo"
+         class="logo">
+</a>
+</a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#myNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="myNavbar">
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link " href="index.html">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link " href="browse.html">Browse</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link " href="my-list.html">My List</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="about.html">About / Help</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="btn btn-warning ms-lg-3" href="signin.html">Sign In</a>
+</li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    
+    <header class="page-heading">
+        <div class="container">
+
+            <p class="small-title">GET TO KNOW US</p>
+            <h1>About Cinemora</h1>
+
+            <p>Learn more about our video platform.</p>
+
+        </div>
+    </header>
+
+
+    <main class="container py-5">
+
+        <div class="row g-4">
+
+            <div class="col-lg-7">
+
+                <section class="info-box h-100">
+
+                    <h2 class="section-heading">Who We Are</h2>
+
+                    <p>
+                        Cinemora is an online video discovery platform
+                        created as a student web design project.
+                        It allows visitors to explore films, series,
+                        documentaries and educational videos.
+                    </p>
+
+                    <h3>Our Mission</h3>
+
+                    <p>
+                        Our mission is to make it easy for people to
+                        discover interesting entertainment and
+                        educational content.
+                    </p>
+
+                    <h3>What We Offer</h3>
+
+                    <ul>
+                        <li>Different movie and video categories.</li>
+                        <li>Search and filtering features.</li>
+                        <li>Movie descriptions and sample videos.</li>
+                        <li>A personal list for saving titles.</li>
+                    </ul>
+
+                </section>
+
+            </div>
+
+
+            <div class="col-lg-5">
+
+                <section class="info-box h-100">
+
+                    <h2 class="section-heading">Help and FAQs</h2>
+
+                    <div class="accordion" id="helpAccordion">
+
+                        <div class="accordion-item">
+
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#answerOne">
+                                    How do I find a movie?
+                                </button>
+                            </h2>
+
+                            <div id="answerOne"
+                                 class="accordion-collapse collapse show"
+                                 data-bs-parent="#helpAccordion">
+
+                                <div class="accordion-body">
+                                    Go to Browse and use the search box
+                                    or genre filter.
+                                </div>
+
+                            </div>
+                        </div>
+
+
+                        <div class="accordion-item">
+
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#answerTwo">
+                                    How do I save a movie?
+                                </button>
+                            </h2>
+
+                            <div id="answerTwo"
+                                 class="accordion-collapse collapse"
+                                 data-bs-parent="#helpAccordion">
+
+                                <div class="accordion-body">
+                                    Click Add to My List under a movie.
+                                    It will appear on your My List page.
+                                </div>
+
+                            </div>
+                        </div>
+
+
+                        <div class="accordion-item">
+
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#answerThree">
+                                    Is Cinemora a real paid service?
+                                </button>
+                            </h2>
+
+                            <div id="answerThree"
+                                 class="accordion-collapse collapse"
+                                 data-bs-parent="#helpAccordion">
+
+                                <div class="accordion-body">
+                                    No. Cinemora is a student project.
+                                    It does not collect payments.
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <h3 class="mt-4">Contact / Help</h3>
+
+                    <p>
+                        For help with this class project, contact
+                        your group members or project representative.
+                    </p>
+
+                </section>
+
+            </div>
+
+        </div>
+
+    </main>
+    
+    <footer class="footer text-center">
+        <div class="container">
+
+            <h4>CINEMORA</h4>
+            <p>Your stories. Your screen.</p>
+
+            <p>
+                <a href="index.html">Home</a> |
+                <a href="browse.html">Browse</a> |
+                <a href="my-list.html">My List</a> |
+                <a href="about.html">About</a>
+            </p>
+
+            <p>Copyright 2026 Cinemora. Student project.</p>
+
+        </div>
+    </footer>
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    
+    <script src="script.js"></script>
+</body>
+</html>

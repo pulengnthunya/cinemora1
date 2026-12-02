@@ -1,0 +1,506 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My List - Cinemora</title>
+
+   
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+          rel="stylesheet">
+
+   
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+<a class="navbar-brand" href="index.html">
+    <img src="cinemora.jpg"
+         alt="Cinemora Logo"
+         class="logo">
+</a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#myNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="myNavbar">
+
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="browse.html">Browse</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="my-list.html">My List</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About / Help</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="btn btn-warning ms-lg-3" href="signin.html">
+                            Sign In
+                        </a>
+                        
+
+
+                        
+                        
+                        
+                    </li>
+
+                </ul>
+
+            </div>
+        </div>
+    </nav>
+
+
+  
+    <header class="page-heading">
+
+        <div class="container">
+
+            <p class="small-title">YOUR SAVED MOVIES</p>
+
+            <h1>My List</h1>
+
+            <p>
+                Keep all your favourite movies in one place.
+                Save movies from Browse and watch them later.
+            </p>
+
+        </div>
+
+    </header>
+
+
+    
+    <main class="container py-5">
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap mb-4">
+
+            <div>
+
+                <h2 class="section-heading">My Saved Titles</h2>
+
+                <p class="text-secondary">
+                    Your saved movies are stored in this browser.
+                </p>
+
+                <p id="myListCount" class="text-warning">
+                    0 movies saved
+                </p>
+
+            </div>
+
+            <div class="d-flex gap-2 mt-3 mt-md-0">
+
+                <button id="clearMyListButton"
+                        type="button"
+                        class="btn btn-outline-light"
+                        onclick="clearMyList()">
+
+                    <i class="bi bi-trash"></i> Clear List
+
+                </button>
+
+                <a href="browse.html" class="btn btn-warning">
+
+                    <i class="bi bi-film"></i> Browse Movies
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        
+        <div id="interactionMessage"
+             class="alert alert-success d-none"
+             role="alert"
+             aria-live="polite">
+        </div>
+
+
+        
+
+
+        
+        <div id="myListContainer" class="row g-4">
+
+        </div>
+
+
+        
+        <div id="emptyList" class="text-center py-5 d-none">
+
+            <i class="bi bi-bookmark-heart empty-list-icon">
+            </i>
+
+            <h3 class="mt-3">Your List is Empty</h3>
+
+            <p class="text-secondary">
+                You have not saved any movies yet.
+                Visit Browse and add your favourite movies.
+            </p>
+
+            <a href="browse.html" class="btn btn-warning mt-2">
+                Explore Movies
+            </a>
+
+        </div>
+
+    </main>
+
+
+    
+    <div class="modal fade" id="movieModal" tabindex="-1">
+
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title" id="modalTitle">
+                        Movie Details
+                    </h5>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal">
+                    </button>
+
+                </div>
+
+                <div class="modal-body" id="modalBody">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+   
+    <footer class="footer text-center">
+
+        <div class="container">
+
+            <h4>CINEMORA</h4>
+
+            <p>Your stories. Your screen.</p>
+
+            <p>
+                <a href="index.html">Home</a> |
+                <a href="browse.html">Browse</a> |
+                <a href="my-list.html">My List</a> |
+                <a href="about.html">About</a>
+            </p>
+
+            <p>Copyright 2026 Cinemora. Student project.</p>
+
+        </div>
+
+    </footer>
+
+
+   
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    
+    <script src="script.js"></script>
+
+
+
+    <script>
+
+        
+        function getSavedMovies() {
+
+            let savedMovies = JSON.parse(localStorage.getItem("myList")) || [];
+
+            return savedMovies;
+
+        }
+
+
+       
+        function getMovieInformation(savedItem) {
+
+           
+            if (typeof savedItem === "object" && savedItem !== null) {
+                return savedItem;
+            }
+
+          
+            if (typeof movies !== "undefined") {
+
+                return movies.find(function(movie) {
+                    return String(movie.id) === String(savedItem);
+                });
+
+            }
+
+            return null;
+
+        }
+
+
+        
+        function displayMyList() {
+
+            let myListContainer = document.getElementById("myListContainer");
+
+            let emptyList = document.getElementById("emptyList");
+
+            let myListCount = document.getElementById("myListCount");
+
+            let clearButton = document.getElementById("clearMyListButton");
+
+            let savedMovies = getSavedMovies();
+
+            myListContainer.innerHTML = "";
+
+            let movieList = savedMovies
+                .map(getMovieInformation)
+                .filter(function(movie) {
+                    return movie !== null && movie !== undefined;
+                });
+
+          
+            myListCount.textContent =
+                movieList.length + (movieList.length === 1
+                    ? " movie saved"
+                    : " movies saved");
+
+
+            
+            if (movieList.length === 0) {
+
+                emptyList.classList.remove("d-none");
+
+                clearButton.classList.add("d-none");
+
+                return;
+
+            }
+
+            emptyList.classList.add("d-none");
+
+            clearButton.classList.remove("d-none");
+
+
+            
+            movieList.forEach(function(movie) {
+
+                let movieCard = document.createElement("div");
+
+                movieCard.className = "col-lg-3 col-md-4 col-sm-6";
+
+                movieCard.innerHTML = `
+
+                    <div class="movie-card h-100">
+
+                        <img src="${movie.image}"
+                             class="movie-poster"
+                             alt="${movie.title} poster">
+
+                        <div class="movie-info">
+
+                            <h5>${movie.title}</h5>
+
+                            <p class="text-secondary">
+                                ${movie.genre || ""}
+                            </p>
+
+                            <p class="text-secondary">
+                                ${movie.year || ""} 
+                                ${movie.duration ? " | " + movie.duration : ""}
+                            </p>
+
+                            <div class="d-flex flex-column gap-2">
+
+                                <button class="btn btn-warning btn-sm"
+                                        onclick="showMovieDetails('${String(movie.id).replace(/'/g, "\\'")}')">
+
+                                    <i class="bi bi-info-circle"></i>
+                                    View Details
+
+                                </button>
+
+                                <button class="btn btn-outline-danger btn-sm"
+                                        onclick="removeFromMyList('${String(movie.id).replace(/'/g, "\\'")}')">
+
+                                    <i class="bi bi-trash"></i>
+                                    Remove
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+                myListContainer.appendChild(movieCard);
+
+            });
+
+        }
+
+
+        
+        function showMovieDetails(movieId) {
+
+            let savedMovies = getSavedMovies();
+
+            let movie = savedMovies
+                .map(getMovieInformation)
+                .find(function(item) {
+                    return item && String(item.id) === String(movieId);
+                });
+
+            if (!movie) {
+                return;
+            }
+
+            document.getElementById("modalTitle").textContent = movie.title;
+
+            document.getElementById("modalBody").innerHTML = `
+
+                <div class="row">
+
+                    <div class="col-md-4 mb-3">
+
+                        <img src="${movie.image}"
+                             class="img-fluid rounded"
+                             alt="${movie.title} poster">
+
+                    </div>
+
+                    <div class="col-md-8">
+
+                        <h4>${movie.title}</h4>
+
+                        <p><strong>Genre:</strong> ${movie.genre || "Not available"}</p>
+
+                        <p><strong>Year:</strong> ${movie.year || "Not available"}</p>
+
+                        <p><strong>Duration:</strong> ${movie.duration || "Not available"}</p>
+
+                        <p>${movie.description || "No description available."}</p>
+
+                    </div>
+
+                </div>
+
+            `;
+
+            let modal = new bootstrap.Modal(
+                document.getElementById("movieModal")
+            );
+
+            modal.show();
+
+        }
+
+
+        
+        function removeFromMyList(movieId) {
+
+            let savedMovies = getSavedMovies();
+
+            savedMovies = savedMovies.filter(function(item) {
+
+                let movie = getMovieInformation(item);
+
+                return !movie || String(movie.id) !== String(movieId);
+
+            });
+
+            localStorage.setItem("myList", JSON.stringify(savedMovies));
+
+            displayMyList();
+
+            showMessage("Movie removed from your list.");
+
+        }
+
+
+        
+        function clearMyList() {
+
+            let confirmation = confirm(
+                "Are you sure you want to remove all saved movies?"
+            );
+
+            if (confirmation) {
+
+                localStorage.setItem("myList", JSON.stringify([]));
+
+                displayMyList();
+
+                showMessage("Your watchlist has been cleared.");
+
+            }
+
+        }
+
+
+        
+        function showMessage(message) {
+
+            let interactionMessage =
+                document.getElementById("interactionMessage");
+
+            interactionMessage.textContent = message;
+
+            interactionMessage.classList.remove("d-none");
+
+            setTimeout(function() {
+
+                interactionMessage.classList.add("d-none");
+
+            }, 3000);
+
+        }
+
+
+      
+        document.addEventListener("DOMContentLoaded", function() {
+
+            displayMyList();
+
+        });
+
+    </script>
+
+</body>
+</html>

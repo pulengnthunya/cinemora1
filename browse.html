@@ -1,0 +1,828 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Browse - Cinemora</title>
+
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+          rel="stylesheet">
+
+    
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+
+        <div class="container">
+
+           <a class="navbar-brand" href="index.html">
+    <img src="cinemora.jpg"
+         alt="Cinemora Logo"
+         class="logo">
+</a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#myNavbar">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse" id="myNavbar">
+
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="browse.html">Browse</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="my-list.html">My List</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About / Help</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="btn btn-warning ms-lg-3" href="signin.html">
+                            Sign In
+                        </a>
+</li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+   
+    <header class="page-heading">
+
+        <div class="container">
+
+            <p class="small-title">FIND SOMETHING TO WATCH</p>
+
+            <h1>Browse Our Collection</h1>
+
+            <p>
+                Search through our films, series, documentaries and
+                educational videos.
+            </p>
+
+        </div>
+
+    </header>
+
+
+    
+    <main class="container py-5">
+
+        <section>
+
+            <h2 class="section-heading mb-4">Explore Movies and Shows</h2>
+
+            
+            <div class="row g-3 mb-4">
+
+                <div class="col-md-6">
+
+                    <label for="searchInput" class="form-label">
+                        Search Movies
+                    </label>
+
+                    <input type="text"
+                           id="searchInput"
+                           class="form-control"
+                           placeholder="Enter a movie name or description">
+
+                </div>
+
+
+                <div class="col-md-3">
+
+                    <label for="genreFilter" class="form-label">
+                        Choose Genre
+                    </label>
+
+                    <select id="genreFilter" class="form-select">
+
+                        <option value="all">All Genres</option>
+                        <option value="Action">Action</option>
+                        <option value="Comedy">Comedy</option>
+                        <option value="Documentary">Documentary</option>
+                        <option value="Education">Education</option>
+                        <option value="Adventure">Adventure</option>
+                        <option value="Drama">Drama</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="col-md-3">
+
+                    <label for="typeFilter" class="form-label">
+                        Content Type
+                    </label>
+
+                    <select id="typeFilter" class="form-select">
+
+                        <option value="all">All Types</option>
+                        <option value="Film">Film</option>
+                        <option value="Series">Series</option>
+                        <option value="Documentary">Documentary</option>
+                        <option value="Educational">Educational</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+          
+            <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap">
+
+                <p id="movieCount" class="text-warning mb-2">
+                    Loading movies...
+                </p>
+
+                <button type="button"
+                        class="btn btn-outline-light btn-sm"
+                        id="resetFilters">
+
+                    <i class="bi bi-arrow-counterclockwise"></i>
+                    Reset Filters
+
+                </button>
+
+            </div>
+
+
+           
+            <p id="loadingMessage" class="text-warning d-none">
+                Loading movies...
+            </p>
+
+            <p id="statusMessage" class="text-secondary"></p>
+
+            <div id="interactionMessage"
+                 class="alert alert-success d-none"
+                 role="alert"
+                 aria-live="polite">
+            </div>
+
+
+            
+            <div id="movieContainer" class="row g-4">
+
+            </div>
+
+
+            
+            <div id="noResults" class="no-results d-none">
+
+                <i class="bi bi-film no-results-icon">
+                </i>
+
+                <h3 class="mt-3">No Movies Found</h3>
+
+                <p class="text-secondary">
+                    Try searching with another name or changing your filters.
+                </p>
+
+                <button class="btn btn-warning" id="tryAgain">
+                    Show All Movies
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+   
+    <div class="modal fade" id="movieModal" tabindex="-1">
+
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title" id="modalTitle">
+                        Movie Details
+                    </h5>
+
+                    <button type="button"
+                            class="btn-close btn-close-white"
+                            data-bs-dismiss="modal">
+                    </button>
+
+                </div>
+
+                <div class="modal-body" id="modalBody">
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-warning"
+                            id="modalSaveButton">
+                        Add to My List
+                    </button>
+
+                    <button type="button"
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal">
+                        Close
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+  
+    <footer class="footer text-center">
+
+        <div class="container">
+
+            <h4>CINEMORA</h4>
+
+            <p>Your stories. Your screen.</p>
+
+            <p>
+                <a href="index.html">Home</a> |
+                <a href="browse.html">Browse</a> |
+                <a href="my-list.html">My List</a> |
+                <a href="about.html">About</a>
+            </p>
+
+            <p>Copyright 2026 Cinemora. Student project.</p>
+
+        </div>
+
+    </footer>
+
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+
+    
+    <script>
+
+     
+
+        const movies = [
+
+            {
+                id: 1,
+                title: "The Dark Knight",
+                genre: "Action",
+                type: "Film",
+                year: 2008,
+                duration: "2h 32min",
+                image: "images/dark-knight.jpg",
+                description: "Batman faces his greatest challenge when the Joker brings chaos to Gotham City."
+            },
+
+            {
+                id: 2,
+                title: "Jumanji",
+                genre: "Adventure",
+                type: "Film",
+                year: 1995,
+                duration: "1h 44min",
+                image: "images/jumanji.jpg",
+                description: "A mysterious board game brings dangerous adventures into the real world."
+            },
+
+            {
+                id: 3,
+                title: "Mr Bean",
+                genre: "Comedy",
+                type: "Series",
+                year: 1990,
+                duration: "25min per episode",
+                image: "images/mr-bean.jpg",
+                description: "Follow the funny everyday adventures of a man who gets into unusual situations."
+            },
+
+            {
+                id: 4,
+                title: "Planet Earth",
+                genre: "Documentary",
+                type: "Documentary",
+                year: 2006,
+                duration: "50min per episode",
+                image: "images/planet-earth.jpg",
+                description: "Explore the natural world and discover the lives of animals across the planet."
+            },
+
+            {
+                id: 5,
+                title: "The Pursuit of Happyness",
+                genre: "Drama",
+                type: "Film",
+                year: 2006,
+                duration: "1h 57min",
+                image: "images/pursuit-of-happyness.jpg",
+                description: "A father struggles to build a better future for himself and his young son."
+            },
+
+            {
+                id: 6,
+                title: "The Lion King",
+                genre: "Adventure",
+                type: "Film",
+                year: 1994,
+                duration: "1h 28min",
+                image: "images/lion-king.jpg",
+                description: "A young lion learns about responsibility, courage and becoming king."
+            },
+
+            {
+                id: 7,
+                title: "Friends",
+                genre: "Comedy",
+                type: "Series",
+                year: 1994,
+                duration: "22min per episode",
+                image: "images/friends.jpg",
+                description: "Six friends experience friendship, relationships and funny moments in New York."
+            },
+
+            {
+                id: 8,
+                title: "Inside Out",
+                genre: "Comedy",
+                type: "Film",
+                year: 2015,
+                duration: "1h 35min",
+                image: "images/inside-out.jpg",
+                description: "A young girl's emotions work together as she adjusts to a new life."
+            },
+
+            {
+                id: 9,
+                title: "Our Planet",
+                genre: "Documentary",
+                type: "Documentary",
+                year: 2019,
+                duration: "50min per episode",
+                image: "images/our-planet.jpg",
+                description: "Discover wildlife, oceans and forests through an exploration of the natural world."
+            },
+
+            {
+                id: 10,
+                title: "The Social Dilemma",
+                genre: "Education",
+                type: "Educational",
+                year: 2020,
+                duration: "1h 34min",
+                image: "images/social-dilemma.jpg",
+                description: "A documentary exploring the effects of social media and technology on society."
+            },
+
+            {
+                id: 11,
+                title: "The Karate Kid",
+                genre: "Action",
+                type: "Film",
+                year: 2010,
+                duration: "2h 20min",
+                image: "images/karate-kid.jpg",
+                description: "A young boy learns martial arts and gains confidence through discipline and training."
+            },
+
+            {
+                id: 12,
+                title: "Planet Earth II",
+                genre: "Documentary",
+                type: "Documentary",
+                year: 2016,
+                duration: "50min per episode",
+                image: "images/planet-earth.jpg",
+                description: "Explore amazing wildlife and beautiful natural environments around the world."
+            }
+
+        ];
+
+
+        
+
+        const movieContainer = document.getElementById("movieContainer");
+
+        const searchInput = document.getElementById("searchInput");
+
+        const genreFilter = document.getElementById("genreFilter");
+
+        const typeFilter = document.getElementById("typeFilter");
+
+        const movieCount = document.getElementById("movieCount");
+
+        const noResults = document.getElementById("noResults");
+
+        const interactionMessage = document.getElementById("interactionMessage");
+
+
+        
+
+        function getMyList() {
+
+            return JSON.parse(localStorage.getItem("myList")) || [];
+
+        }
+
+
+        
+
+        function isMovieSaved(movieId) {
+
+            let myList = getMyList();
+
+            return myList.some(function(movie) {
+
+                let savedId = typeof movie === "object" ? movie.id : movie;
+
+                return String(savedId) === String(movieId);
+
+            });
+
+        }
+
+
+        
+
+        function displayMovies(movieArray) {
+
+            movieContainer.innerHTML = "";
+
+            movieCount.textContent =
+                movieArray.length + (movieArray.length === 1
+                    ? " movie found"
+                    : " movies found");
+
+
+            if (movieArray.length === 0) {
+
+                noResults.classList.remove("d-none");
+
+                return;
+
+            }
+
+            noResults.classList.add("d-none");
+
+
+            movieArray.forEach(function(movie) {
+
+                let saved = isMovieSaved(movie.id);
+
+                let card = document.createElement("div");
+
+                card.className = "col-lg-3 col-md-4 col-sm-6";
+
+                card.innerHTML = `
+
+                    <div class="movie-card">
+
+                        <img src="${movie.image}"
+                             class="movie-poster"
+                             alt="${movie.title} poster"
+                             onerror="this.onerror=null;this.src='https://placehold.co/400x600/202020/ffffff?text=Movie+Poster'">
+
+                        <div class="movie-info">
+
+                            <span class="movie-badge">
+                                ${movie.type}
+                            </span>
+
+                            <h5 class="mt-3">
+                                ${movie.title}
+                            </h5>
+
+                            <p class="text-secondary">
+                                ${movie.genre} | ${movie.year}
+                            </p>
+
+                            <p class="movie-description">
+                                ${movie.description}
+                            </p>
+
+                            <button class="btn btn-warning btn-sm w-100 mb-2"
+                                    onclick="viewMovie(${movie.id})">
+
+                                <i class="bi bi-info-circle"></i>
+                                View Details
+
+                            </button>
+
+                            <button class="btn ${saved ? 'btn-outline-danger' : 'btn-outline-light'} btn-sm w-100"
+                                    onclick="toggleMyList(${movie.id})">
+
+                                <i class="bi ${saved ? 'bi-bookmark-check' : 'bi-plus-circle'}"></i>
+
+                                ${saved ? 'Remove from My List' : 'Add to My List'}
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+                movieContainer.appendChild(card);
+
+            });
+
+        }
+
+
+     
+
+        function filterMovies() {
+
+            let searchText = searchInput.value.toLowerCase().trim();
+
+            let selectedGenre = genreFilter.value;
+
+            let selectedType = typeFilter.value;
+
+
+            let filteredMovies = movies.filter(function(movie) {
+
+                let matchesSearch =
+                    movie.title.toLowerCase().includes(searchText) ||
+                    movie.description.toLowerCase().includes(searchText);
+
+                let matchesGenre =
+                    selectedGenre === "all" ||
+                    movie.genre === selectedGenre;
+
+                let matchesType =
+                    selectedType === "all" ||
+                    movie.type === selectedType;
+
+
+                return matchesSearch && matchesGenre && matchesType;
+
+            });
+
+
+            displayMovies(filteredMovies);
+
+        }
+
+
+       
+
+        function toggleMyList(movieId) {
+
+            let myList = getMyList();
+
+            let existingMovie = myList.some(function(movie) {
+
+                let savedId = typeof movie === "object" ? movie.id : movie;
+
+                return String(savedId) === String(movieId);
+
+            });
+
+
+            if (existingMovie) {
+
+                myList = myList.filter(function(movie) {
+
+                    let savedId = typeof movie === "object" ? movie.id : movie;
+
+                    return String(savedId) !== String(movieId);
+
+                });
+
+                showMessage("Movie removed from My List.");
+
+            } else {
+
+                let selectedMovie = movies.find(function(movie) {
+
+                    return movie.id === movieId;
+
+                });
+
+                if (selectedMovie) {
+
+                    myList.push(selectedMovie);
+
+                    showMessage("Movie added to My List!");
+
+                }
+
+            }
+
+
+            localStorage.setItem("myList", JSON.stringify(myList));
+
+
+            
+            filterMovies();
+
+        }
+
+
+        
+
+        function viewMovie(movieId) {
+
+            let movie = movies.find(function(item) {
+
+                return item.id === movieId;
+
+            });
+
+
+            if (!movie) {
+                return;
+            }
+
+
+            document.getElementById("modalTitle").textContent = movie.title;
+
+
+            document.getElementById("modalBody").innerHTML = `
+
+                <div class="row">
+
+                    <div class="col-md-5 mb-3">
+
+                        <img src="${movie.image}"
+                             class="img-fluid rounded"
+                             alt="${movie.title} poster"
+                             onerror="this.onerror=null;this.src='https://placehold.co/400x600/202020/ffffff?text=Movie+Poster'">
+
+                    </div>
+
+                    <div class="col-md-7">
+
+                        <h3>${movie.title}</h3>
+
+                        <p>
+                            <strong>Genre:</strong> ${movie.genre}
+                        </p>
+
+                        <p>
+                            <strong>Content Type:</strong> ${movie.type}
+                        </p>
+
+                        <p>
+                            <strong>Release Year:</strong> ${movie.year}
+                        </p>
+
+                        <p>
+                            <strong>Duration:</strong> ${movie.duration}
+                        </p>
+
+                        <hr>
+
+                        <h5>Movie Description</h5>
+
+                        <p>${movie.description}</p>
+
+                    </div>
+
+                </div>
+
+            `;
+
+
+            let saveButton = document.getElementById("modalSaveButton");
+
+            saveButton.textContent = isMovieSaved(movie.id)
+                ? "Remove from My List"
+                : "Add to My List";
+
+            saveButton.className = isMovieSaved(movie.id)
+                ? "btn btn-outline-danger"
+                : "btn btn-warning";
+
+            saveButton.onclick = function() {
+
+                toggleMyList(movie.id);
+
+                saveButton.textContent = isMovieSaved(movie.id)
+                    ? "Remove from My List"
+                    : "Add to My List";
+
+                saveButton.className = isMovieSaved(movie.id)
+                    ? "btn btn-outline-danger"
+                    : "btn btn-warning";
+
+            };
+
+
+            let modal = new bootstrap.Modal(
+                document.getElementById("movieModal")
+            );
+
+            modal.show();
+
+        }
+
+
+     
+
+        let messageTimer;
+
+        function showMessage(message) {
+
+            interactionMessage.textContent = message;
+
+            interactionMessage.classList.remove("d-none");
+
+            clearTimeout(messageTimer);
+
+            messageTimer = setTimeout(function() {
+
+                interactionMessage.classList.add("d-none");
+
+            }, 3000);
+
+        }
+
+
+        
+
+        function resetFilters() {
+
+            searchInput.value = "";
+
+            genreFilter.value = "all";
+
+            typeFilter.value = "all";
+
+            filterMovies();
+
+        }
+
+
+        
+
+        searchInput.addEventListener("input", filterMovies);
+
+        genreFilter.addEventListener("change", filterMovies);
+
+        typeFilter.addEventListener("change", filterMovies);
+
+        document.getElementById("resetFilters").addEventListener(
+            "click", resetFilters
+        );
+
+        document.getElementById("tryAgain").addEventListener(
+            "click", resetFilters
+        );
+
+
+        
+
+        document.addEventListener("DOMContentLoaded", function() {
+
+            displayMovies(movies);
+
+        });
+
+
+    </script>
+
+</body>
+</html>

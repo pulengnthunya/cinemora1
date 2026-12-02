@@ -1,0 +1,134 @@
+[
+    {
+        "id": 1,
+        "title": "The Dark Knight",
+        "genre": "Action",
+        "type": "Film",
+        "year": 2008,
+        "duration": "2h 32min",
+        "image": "images/dark-knight.jpg",
+        "description": "Batman faces his greatest challenge when the Joker brings chaos to Gotham City.",
+        "trailer": ""
+    },
+    {
+        "id": 2,
+        "title": "Jumanji",
+        "genre": "Adventure",
+        "type": "Film",
+        "year": 1995,
+        "duration": "1h 44min",
+        "image": "images/jumanji.jpg",
+        "description": "A mysterious board game brings dangerous adventures into the real world.",
+        "trailer": ""
+    },
+    {
+        "id": 3,
+        "title": "Mr Bean",
+        "genre": "Comedy",
+        "type": "Series",
+        "year": 1990,
+        "duration": "25min per episode",
+        "image": "images/mr-bean.jpg",
+        "description": "Follow the funny everyday adventures of a man who gets into unusual situations.",
+        "trailer": ""
+    },
+    {
+        "id": 4,
+        "title": "Planet Earth",
+        "genre": "Documentary",
+        "type": "Documentary",
+        "year": 2006,
+        "duration": "50min per episode",
+        "image": "images/planet-earth.jpg",
+        "description": "Explore the natural world and discover the lives of animals across the planet.",
+        "trailer": ""
+    },
+    {
+        "id": 5,
+        "title": "The Pursuit of Happyness",
+        "genre": "Drama",
+        "type": "Film",
+        "year": 2006,
+        "duration": "1h 57min",
+        "image": "images/pursuit-of-happyness.jpg",
+        "description": "A father struggles to build a better future for himself and his young son.",
+        "trailer": ""
+    },
+    {
+        "id": 6,
+        "title": "The Lion King",
+        "genre": "Adventure",
+        "type": "Film",
+        "year": 1994,
+        "duration": "1h 28min",
+        "image": "images/lion-king.jpg",
+        "description": "A young lion learns about responsibility, courage and becoming king.",
+        "trailer": ""
+    },
+    {
+        "id": 7,
+        "title": "Friends",
+        "genre": "Comedy",
+        "type": "Series",
+        "year": 1994,
+        "duration": "22min per episode",
+        "image": "images/friends.jpg",
+        "description": "Six friends experience friendship, relationships and funny moments in New York.",
+        "trailer": ""
+    },
+    {
+        "id": 8,
+        "title": "Inside Out",
+        "genre": "Comedy",
+        "type": "Film",
+        "year": 2015,
+        "duration": "1h 35min",
+        "image": "images/inside-out.jpg",
+        "description": "A young girl's emotions work together as she adjusts to a new life.",
+        "trailer": ""
+    },
+    {
+        "id": 9,
+        "title": "Our Planet",
+        "genre": "Documentary",
+        "type": "Documentary",
+        "year": 2019,
+        "duration": "50min per episode",
+        "image": "images/our-planet.jpg",
+        "description": "Discover wildlife, oceans and forests through an exploration of the natural world.",
+        "trailer": ""
+    },
+    {
+        "id": 10,
+        "title": "The Social Dilemma",
+        "genre": "Education",
+        "type": "Educational",
+        "year": 2020,
+        "duration": "1h 34min",
+        "image": "images/social-dilemma.jpg",
+        "description": "A documentary exploring the effects of social media and technology on society.",
+        "trailer": ""
+    },
+    {
+        "id": 11,
+        "title": "The Karate Kid",
+        "genre": "Action",
+        "type": "Film",
+        "year": 2010,
+        "duration": "2h 20min",
+        "image": "images/karate-kid.jpg",
+        "description": "A young boy learns martial arts and gains confidence through discipline and training.",
+        "trailer": ""
+    },
+    {
+        "id": 12,
+        "title": "Planet Earth II",
+        "genre": "Documentary",
+        "type": "Documentary",
+        "year": 2016,
+        "duration": "50min per episode",
+        "image": "images/planet-earth-ii.jpg",
+        "description": "Explore amazing wildlife and beautiful natural environments around the world.",
+        "trailer": ""
+    }
+]
